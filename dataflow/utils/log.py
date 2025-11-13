@@ -22,7 +22,8 @@ def _debug(self, msg, *args, **kwargs):
     caller_filename = caller_frame.f_code.co_filename
     caller_lineno = caller_frame.f_lineno
     asctime_cn = _get_time_cn()
-    thread_name = threading.current_thread().name;thread_id = threading.get_ident()
+    thread_name = threading.current_thread().name
+    thread_id = threading.get_ident()
 
     if 'extra' not in kwargs or '_filename' not in kwargs['extra']:
         kwargs['extra'] = {'_filename': os.path.basename(caller_filename),
@@ -38,7 +39,8 @@ def _info(self, msg, *args, **kwargs):
     caller_filename = caller_frame.f_code.co_filename
     caller_lineno = caller_frame.f_lineno
     asctime_cn = _get_time_cn()
-    thread_name = threading.current_thread().name;thread_id = threading.get_ident()
+    thread_name = threading.current_thread().name
+    thread_id = threading.get_ident()
     
     if 'extra' not in kwargs or '_filename' not in kwargs['extra']:
         kwargs['extra'] = {'_filename': os.path.basename(caller_filename),
@@ -55,7 +57,9 @@ def _warn(self, msg, *args, **kwargs):
     caller_filename = caller_frame.f_code.co_filename
     caller_lineno = caller_frame.f_lineno
     asctime_cn = _get_time_cn()
-    thread_name = threading.current_thread().name;thread_id = threading.get_ident()
+    thread_name = threading.current_thread().name
+    thread_id = threading.get_ident()
+    
     if 'extra' not in kwargs or '_filename' not in kwargs['extra']:
         kwargs['extra'] = {'_filename': os.path.basename(caller_filename),
                                             '_lineno': caller_lineno, 
@@ -71,7 +75,8 @@ def _warning(self, msg, *args, **kwargs):
     caller_filename = caller_frame.f_code.co_filename
     caller_lineno = caller_frame.f_lineno
     asctime_cn = _get_time_cn()
-    thread_name = threading.current_thread().name;thread_id = threading.get_ident()
+    thread_name = threading.current_thread().name
+    thread_id = threading.get_ident()
     
     if 'extra' not in kwargs or '_filename' not in kwargs['extra']:
         kwargs['extra'] = {'_filename': os.path.basename(caller_filename),
@@ -87,7 +92,8 @@ def _err(self, msg, *args, **kwargs):
     caller_filename = caller_frame.f_code.co_filename
     caller_lineno = caller_frame.f_lineno
     asctime_cn = _get_time_cn()
-    thread_name = threading.current_thread().name;thread_id = threading.get_ident()
+    thread_name = threading.current_thread().name
+    thread_id = threading.get_ident()
     
     if 'extra' not in kwargs or '_filename' not in kwargs['extra']:
         kwargs['extra'] = {'_filename': os.path.basename(caller_filename),
@@ -103,7 +109,8 @@ def _critical(self, msg, *args, **kwargs):
     caller_filename = caller_frame.f_code.co_filename
     caller_lineno = caller_frame.f_lineno
     asctime_cn = _get_time_cn()
-    thread_name = threading.current_thread().name;thread_id = threading.get_ident()
+    thread_name = threading.current_thread().name
+    thread_id = threading.get_ident()
     
     if 'extra' not in kwargs or '_filename' not in kwargs['extra']:
         kwargs['extra'] = {'_filename': os.path.basename(caller_filename),
@@ -181,7 +188,8 @@ class Logger:
         caller_filename = caller_frame.f_code.co_filename
         caller_lineno = caller_frame.f_lineno
         asctime_cn = _get_time_cn()
-        thread_name = threading.current_thread().name;thread_id = threading.get_ident()
+        thread_name = threading.current_thread().name
+        thread_id = threading.get_ident()
         
         self.__logger__.critical(txt, extra={'_filename': os.path.basename(caller_filename), 
                                          '_lineno': caller_lineno, 
@@ -197,7 +205,8 @@ class Logger:
         caller_filename = caller_frame.f_code.co_filename
         caller_lineno = caller_frame.f_lineno
         asctime_cn = _get_time_cn()
-        thread_name = threading.current_thread().name;thread_id = threading.get_ident()
+        thread_name = threading.current_thread().name
+        thread_id = threading.get_ident()
         
         self.__logger__.fatal(txt, extra={'_filename': os.path.basename(caller_filename), 
                                          '_lineno': caller_lineno, 
@@ -212,7 +221,8 @@ class Logger:
         caller_filename = caller_frame.f_code.co_filename
         caller_lineno = caller_frame.f_lineno
         asctime_cn = _get_time_cn()
-        thread_name = threading.current_thread().name;thread_id = threading.get_ident()
+        thread_name = threading.current_thread().name
+        thread_id = threading.get_ident()
         
         self.__logger__.info(txt, extra={'_filename': os.path.basename(caller_filename),
                                          '_lineno': caller_lineno, 
@@ -228,7 +238,8 @@ class Logger:
         caller_filename = caller_frame.f_code.co_filename
         caller_lineno = caller_frame.f_lineno
         asctime_cn = _get_time_cn()
-        thread_name = threading.current_thread().name;thread_id = threading.get_ident()
+        thread_name = threading.current_thread().name
+        thread_id = threading.get_ident()
         
         self.__logger__.debug(txt, extra={'_filename': os.path.basename(caller_filename), 
                                           '_lineno': caller_lineno, 
@@ -244,7 +255,8 @@ class Logger:
         caller_filename = caller_frame.f_code.co_filename
         caller_lineno = caller_frame.f_lineno
         asctime_cn = _get_time_cn()
-        thread_name = threading.current_thread().name;thread_id = threading.get_ident()
+        thread_name = threading.current_thread().name
+        thread_id = threading.get_ident()
         
         self.__logger__.warning(txt, extra={'_filename': os.path.basename(caller_filename), 
                                             '_lineno': caller_lineno, 
@@ -260,7 +272,8 @@ class Logger:
         caller_filename = caller_frame.f_code.co_filename
         caller_lineno = caller_frame.f_lineno
         asctime_cn = _get_time_cn()
-        thread_name = threading.current_thread().name;thread_id = threading.get_ident()
+        thread_name = threading.current_thread().name
+        thread_id = threading.get_ident()
         
         self.__logger__.info(txt, extra={'_filename': os.path.basename(caller_filename), 
                                          '_lineno': caller_lineno, 
@@ -281,7 +294,8 @@ class Logger:
         caller_lineno = caller_frame.f_lineno
         
         asctime_cn = _get_time_cn()
-        thread_name = threading.current_thread().name;thread_id = threading.get_ident()
+        thread_name = threading.current_thread().name
+        thread_id = threading.get_ident()
         
         tb = traceback.format_exc()
         if msg is not None or msg != '':
