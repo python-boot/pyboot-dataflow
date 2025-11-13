@@ -130,19 +130,16 @@ project/
 ├── src/                    # 源代码目录
 │   ├── main/              # 主要代码
 │   │   ├── python/        # Python 代码
-│   │   │   ├── controllers/    # 控制器层
-│   │   │   ├── services/       # 服务层
-│   │   │   ├── repositories/   # 数据访问层
-│   │   │   ├── models/         # 数据模型
+│   │   │   ├── controller/    # 控制器层
+│   │   │   ├── service/       # 服务层
+│   │   │   ├── model/         # 数据模型
 │   │   │   ├── config/         # 配置类
-│   │   │   └── aspects/        # 切面类
-│   │   └── resources/     # 资源文件
+│   │   └── conf/                   # 资源文件
 │   │       ├── application.yaml    # 主配置文件
 │   │       ├── application-dev.yaml # 开发环境配置
 │   │       └── application-prod.yaml # 生产环境配置
 │   └── test/              # 测试代码
-├── static/                # 静态资源
-├── templates/             # 模板文件
+├── web/                # 静态资源
 ├── requirements.txt       # 依赖列表
 └── README.md             # 项目说明
 ```

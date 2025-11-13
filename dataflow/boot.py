@@ -49,19 +49,19 @@ class ApplicationBoot:
     @staticmethod
     def Start(application_yaml:str='conf/application.yaml', scan:str|list[str]='application.**', configuration:dict=parse_long_args_plus()):
                 
-        if 'config' in configuration:
+        if 'config' in configuration and not str_isEmpty(configuration['config']):
             application_yaml = configuration['config']
             
         ApplicationBoot.application_yaml = application_yaml
         ApplicationBoot.scan = scan
         
-        if 'port' in configuration:
+        if 'port' in configuration and not str_isEmpty(configuration['port']):
             configuration['application.server.port'] = configuration['port']
         
-        if 'host' in configuration:
+        if 'host' in configuration and not str_isEmpty(configuration['host']):
             configuration['application.server.host'] = configuration['host']
             
-        if 'workers' in configuration:
+        if 'workers' in configuration and not str_isEmpty(configuration['workers']):
             configuration['application.server.workers'] = configuration['workers']
             
         _c:YamlConfigation = ApplicationBoot._prepareApplicationConfig(application_yaml, configuration)
@@ -70,8 +70,7 @@ class ApplicationBoot:
         ApplicationBoot.configuration = configuration
         
         host = _c.getStr('application.server.host', 'localhost')
-        workers = _c.getInt('application.server.workers', 1)
-        
+        workers = _c.getInt('application.server.workers', 1)        
         port = _c.getInt('application.server.port', 9000)
 
         log_config = _c.getStr('logging.config', None)
