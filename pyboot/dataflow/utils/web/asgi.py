@@ -1,41 +1,39 @@
-
-from functools import wraps
-from typing import Callable,Mapping
-from fastapi import Request, HTTPException
-from dataflow.utils.log import Logger
+from typing import Mapping
+from fastapi import Request
+from pyboot.commons.utils.log import Logger
 from antpathmatcher import AntPathMatcher
 from fastapi.responses import JSONResponse
 
-from dataflow.utils.reflect import is_not_primitive
-from dataflow.utils.utils import json_to_str
+from pyboot.commons.utils.reflect import is_not_primitive
+from pyboot.commons.utils.utils import json_to_str
 
 from fastapi.encoders import jsonable_encoder as original_jsonable_encoder
-from dataflow.utils.utils import date2str_yyyymmddddmmss, has_method  # noqa: F401
+from pyboot.commons.utils.utils import date2str_yyyymmddddmmss, has_method  # noqa: F401
 from datetime import datetime, date
 import fastapi.encoders
 
 _logger = Logger('dataflow.utils.web.asgi')
 
-# 定义一个自定义装饰器
-def custom_authcheck_decorator(func: Callable):
-    @wraps(func)
-    async def wrapper(*args, **kwargs):
-        # 模拟身份验证逻辑
-        if 'request' in kwargs:
-            request: Request = kwargs.get("request")
-            # 在请求到达路由之前执行的逻辑
-            _logger.INFO(f"Uri={request.url} args={args} kwargs={kwargs}")
-            if not request.headers.get("api-key"):
-                raise HTTPException(status_code=401, detail="Unauthorized")
-            if request.headers.get("api-key")!='liuyong10221022':
-                raise HTTPException(status_code=401, detail="api-key is wrong")
+# # 定义一个自定义装饰器
+# def custom_authcheck_decorator(func: Callable):
+#     @wraps(func)
+#     async def wrapper(*args, **kwargs):
+#         # 模拟身份验证逻辑
+#         if 'request' in kwargs:
+#             request: Request = kwargs.get("request")
+#             # 在请求到达路由之前执行的逻辑
+#             _logger.INFO(f"Uri={request.url} args={args} kwargs={kwargs}")
+#             if not request.headers.get("api-key"):
+#                 raise HTTPException(status_code=401, detail="Unauthorized")
+#             if request.headers.get("api-key")!='liuyong10221022':
+#                 raise HTTPException(status_code=401, detail="api-key is wrong")
 
-        # 调用原始的路由处理函数
-        result = await func(*args, **kwargs)
-        # 在请求处理完成之后执行的逻辑
-        # print("After the request is processed")
-        return result
-    return wrapper
+#         # 调用原始的路由处理函数
+#         result = await func(*args, **kwargs)
+#         # 在请求处理完成之后执行的逻辑
+#         # print("After the request is processed")
+#         return result
+#     return wrapper
 
 """
 按优先级解析真实客户端 IP。

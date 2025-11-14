@@ -10,7 +10,7 @@ authors = [
 maintainers = [{name = "joinsunsoft", email = "inthirties.liu@hotmail.com"}]
 requires-python = ">=3.12.10"
 keywords = ["web", "framework", "cli", "springboot", "fastapi"]
-description="Dataflow is an open-source Python microservice framework that simplifies the development of stand-alone production-grade Spring applications."
+description="Pyboot-dataflow is an open-source Python microservice framework that simplifies the development of stand-alone production-grade Spring applications."
 classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Developers",
@@ -23,27 +23,18 @@ classifiers = [
     "Programming Language :: Python :: 3.12",
     "Topic :: Software Development :: Libraries :: Application Frameworks",
 ]
-dependencies = [
-    "antpathmatcher==1.0.1",
+dependencies = [    
     "fastapi==0.120.4",
     "httpx==0.28.1",
-    "numpy==2.3.4",
-    "omegaconf==2.3.0",
-    "pycryptodome==3.23.0",
-    "pandas==2.3.3",
-    "pydantic==2.12.3",
-    "python_bcrypt==0.3.2",
-    "python-dotenv==1.1.1",
-    "pytz==2025.2",
-    "PyYAML==6.0.2",
+    "pyboot-commons-utils",
     "typing_extensions==4.15.0",
     "uvicorn==0.38.0"
 ]
 
 [project.urls]                         # 以前叫 url/homepage
-Homepage = "https://github.com/gohutool/pyboot/"
-Repository = "https://github.com/gohutool/pyboot"
-Issues = "https://github.com/gohutool/pyboot"
+Homepage = "https://gitee.com/pyboot/pyboot-dataflow"
+Repository = "https://gitee.com/pyboot/pyboot-dataflow"
+Issues = "https://gitee.com/pyboot/pyboot-dataflow"
 
 
 [build-system]
@@ -60,4 +51,4 @@ build-backend = "setuptools.build_meta"
 
 [tool.setuptools.packages.find]
 where = ["."]                 # 或 ["src"] 如果你用 src-layout
-include = ["dataflow*"]       # 把 dataflow 及其所有子包都收进来
+include = ["pyboot*", "dataflowx*"]       # 把 dataflow、 dataflowx 及其所有子包都收进来

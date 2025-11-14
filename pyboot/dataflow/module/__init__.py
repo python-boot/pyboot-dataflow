@@ -1,19 +1,17 @@
-from dataflow.utils.log import Logger
-from dataflow.utils.reflect import loadlib_by_paths,get_fullname,get_methodname,is_not_primitive, is_user_object
-from dataflow.utils.utils import str_isEmpty
+from pyboot.commons.utils.log import Logger
+from pyboot.commons.utils.reflect import loadlib_by_paths,get_fullname,get_methodname,is_not_primitive, is_user_object
+from pyboot.commons.utils.utils import str_isEmpty
 from fastapi import FastAPI, Request, HTTPException
 from typing import Callable,Type,Any,Optional,Dict
 from typing import get_type_hints
 from functools import wraps
-from dataflow.utils.config import YamlConfigation
+from pyboot.commons.utils.config import YamlConfigation
 import contextvars
 from typing_extensions import Annotated, Doc
 import inspect
 
 
 _logger = Logger('dataflow.module.context')
-
-_logger.DEBUG('加载module.context')
 
 _onloaded = []
 _onstarted = []
@@ -132,6 +130,8 @@ class Context:
         
         _logger.DEBUG(f'加载模块路径{scan_path}结束')        
         Context.Event.emit('loaded', _contextContainer._context, _m)
+        _assemble_bindding_service(_contextContainer._context, _m)
+        _logger.DEBUG('_assemble_bindding_service 调用结束')        
         
     def __init__(self, applicationConfiguration:YamlConfigation=None, scan_path:str=None):
         self._CONTEXT = {}     
@@ -185,16 +185,21 @@ class Context:
         _logger.DEBUG(f'添加服务依赖信息{target}->{service}')
     
     def _parseContext(self):        
-        module_path = 'dataflow.module.**'
+        module_path = 'pyboot.dataflow.module.**'
         _logger.DEBUG(f'初始化内部模块路径{module_path}开始')
         _modules = loadlib_by_paths(module_path)
         _logger.DEBUG(f'初始化内部模块路径{module_path}结束')
         
-        module_path = 'dataflowx.context.**'
+        module_path = 'pyboot.dataflowx.context.**'
         _logger.DEBUG(f'初始化Dataflowx模块路径{module_path}开始')
-        _modules = loadlib_by_paths(module_path)
+        _modules = loadlib_by_paths(module_path)        
         _logger.DEBUG(f'初始化Dataflowx模块路径{module_path}结束')
         
+        
+        module_path = 'dataflowx.context.**'
+        _logger.DEBUG(f'初始化Dataflowx模块路径{module_path}开始')
+        _modules = loadlib_by_paths(module_path)        
+        _logger.DEBUG(f'初始化Dataflowx模块路径{module_path}结束')
         
         Context.Event.emit('init', self, _modules)
         pass
@@ -212,9 +217,12 @@ class Context:
         if _contextContainer._context is None:
             Context.initContext(applicationConfiguration, scan)              
         else:
-            _logger.WARN('Context已经启动')        
-            
+            _logger.WARN('Context已经启动')                    
         WebContext.Event.emit('loaded', app)
+        # 加载actuctor功能
+        _register_router_for_actuctor(app)
+        _logger.DEBUG('_register_router_for_actuctor 调用结束')    
+        _logger.INFO('actuctor功能初始化，使用/actuator/')
             
     @staticmethod
     def Context(*,app:FastAPI, applicationConfiguration:YamlConfigation=None, scan:str|list[str]=None):
@@ -491,17 +499,17 @@ class WebContext:
         @staticmethod
         def on_loaded(func):  #### (app)
             _web_onloaded.append(func)
-            _logger.DEBUG(f'on_loaded增加处理函数{func}')
+            _logger.DEBUG(f'on_loaded[WebContext]增加处理函数{func}')
             
         @staticmethod
         def on_post_started(func):  #### (app)
             _web_on_poststarted.append(func)
-            _logger.DEBUG(f'on_post_started增加处理函数{func}')
+            _logger.DEBUG(f'on_post_started[WebContext]增加处理函数{func}')
             
         @staticmethod
         def on_started(func):  #### (app)
             _web_onstarted.append(func)
-            _logger.DEBUG(f'on_started增加处理函数{func}')
+            _logger.DEBUG(f'on_started[WebContext]增加处理函数{func}')
             
         def emit(event:str, *args, **kwargs):
             """广播事件"""
@@ -546,7 +554,6 @@ class WebContext:
     def getApp(self)->FastAPI:
         return self._app
     
-@WebContext.Event.on_loaded
 def _register_router_for_actuctor(app:FastAPI):
     @app.get('/actuator/infos')
     def actuator_infos():
@@ -580,9 +587,7 @@ def _register_router_for_actuctor(app:FastAPI):
                     })
             
             return rtn    
-
         
-@Context.Event.on_loaded
 def _assemble_bindding_service(context:Context, modules:list):
     total:int = 0
     for k, v in Context.Autowired._all_inject.items():

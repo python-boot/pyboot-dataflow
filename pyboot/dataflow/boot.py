@@ -1,11 +1,12 @@
 import uvicorn
-from dataflow.utils.log import Logger, initLogWithYaml
-from dataflow.utils.file import get_file_with_profile
-from dataflow.utils.utils import str_isEmpty
-from dataflow.utils.config import YamlConfigation  # noqa: F401
+from pyboot.commons.utils.log import Logger, initLogWithYaml
+from pyboot.commons.utils.file import get_file_with_profile
+from pyboot.commons.utils.utils import str_isEmpty
+from pyboot.commons.utils.config import YamlConfigation  # noqa: F401
 import logging
-from dataflow.utils.utils import parse_long_args_plus,set_cn_timezone
+from pyboot.commons.utils.utils import parse_long_args_plus,set_cn_timezone
 from pathlib import Path
+import importlib.metadata
 
 set_cn_timezone()
 
@@ -64,6 +65,13 @@ class ApplicationBoot:
         if 'workers' in configuration and not str_isEmpty(configuration['workers']):
             configuration['application.server.workers'] = configuration['workers']
             
+            
+        server_name = 'pyboot-server'
+        version = importlib.metadata.version('pyboot-dataflow')
+        
+        if 'server' in configuration and not str_isEmpty(configuration['server']):
+            configuration['application.server.name'] = configuration['server']
+                            
         _c:YamlConfigation = ApplicationBoot._prepareApplicationConfig(application_yaml, configuration)
         
         ApplicationBoot.applicationConfig = _c
@@ -72,6 +80,8 @@ class ApplicationBoot:
         host = _c.getStr('application.server.host', 'localhost')
         workers = _c.getInt('application.server.workers', 1)        
         port = _c.getInt('application.server.port', 9000)
+        server_name = _c.getStr('application.server.name', server_name)
+        
 
         log_config = _c.getStr('logging.config', None)
         if  log_config is not None and  log_config.strip()!='':
@@ -85,9 +95,9 @@ class ApplicationBoot:
 
         _logger = Logger("dataflow.boot")
         
-        _logger.INFO(f"{_c.getStr('application.name', 'DataFlow Application')} {_c.getStr('application.version', '1.0.0')} Start server on {host}:{port}")
-        uvicorn.run("dataflow.router.endpoint:app", host=host, port=port, reload=False, workers=workers, headers=[("Server", "my-server/1.0")])
-        _logger.INFO(f"{_c.getStr('application.name', 'DataFlow Application')} {_c.getStr('application.version', '1.0.0')} End server on {host}:{port}")        
+        _logger.INFO(f"{_c.getStr('application.name', 'Pyboot DataFlow Application')} {_c.getStr('application.version', '1.0.0')} Start server on {host}:{port}")
+        uvicorn.run("pyboot.dataflow.router.endpoint:app", host=host, port=port, reload=False, workers=workers, headers=[("Server", f"{server_name}/{version}")])
+        _logger.INFO(f"{_c.getStr('application.name', 'Pyboot DataFlow Application')} {_c.getStr('application.version', '1.0.0')} End server on {host}:{port}")        
         
     @staticmethod
     def _prepareApplicationConfig(application_yaml:str='conf/application.yaml', configuration:dict={})->YamlConfigation:
