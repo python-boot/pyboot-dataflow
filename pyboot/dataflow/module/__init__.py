@@ -10,7 +10,6 @@ import contextvars
 from typing_extensions import Annotated, Doc
 import inspect
 
-
 _logger = Logger('dataflow.module.context')
 
 _onloaded = []
@@ -196,10 +195,10 @@ class Context:
         _logger.DEBUG(f'初始化Dataflowx模块路径{module_path}结束')
         
         
-        module_path = 'dataflowx.context.**'
-        _logger.DEBUG(f'初始化Dataflowx模块路径{module_path}开始')
-        _modules = loadlib_by_paths(module_path)        
-        _logger.DEBUG(f'初始化Dataflowx模块路径{module_path}结束')
+        # module_path = 'dataflowx.context.**'
+        # _logger.DEBUG(f'初始化Dataflowx模块路径{module_path}开始')
+        # _modules = loadlib_by_paths(module_path)        
+        # _logger.DEBUG(f'初始化Dataflowx模块路径{module_path}结束')
         
         Context.Event.emit('init', self, _modules)
         pass
