@@ -444,7 +444,7 @@ class Context:
         def _get_binded_key(self, typ:Type, name:str)->str:
             # if isinstance(typ, str):
             #     return Context.SERVICE_PREFIX+get_fullname(typ) + '.'+ name
-            return Context.SERVICE_PREFIX+get_fullname(typ) + '.'+ name
+            return Context.SERVICE_PREFIX+'.'+get_fullname(typ) + '.'+ name
         def __set_name__(self, owner, name):
             self._serviceimpl = None
             hints = get_type_hints(owner)
