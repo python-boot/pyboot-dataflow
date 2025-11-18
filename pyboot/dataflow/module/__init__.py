@@ -9,6 +9,32 @@ from pyboot.commons.utils.config import YamlConfigation
 import contextvars
 from typing_extensions import Annotated, Doc
 import inspect
+from abc import ABC, abstractmethod
+from pydantic import BaseModel
+from enum import Enum
+
+class HealthStatus(Enum):
+    DOWN:str = 'DOWN'
+    UP:str = "UP"
+    
+
+class Health(BaseModel):
+    status:HealthStatus
+    details:dict
+    
+
+# 定义接口（抽象类）
+class InfoContributor(ABC):
+    @abstractmethod
+    def contribute()-> dict:
+        """返回contribute值dict对象"""
+    
+# 定义接口（抽象类）
+class HealthIndicator(ABC):      
+    @abstractmethod  
+    def health()->Health:
+        """返回Healthe值对象"""
+    
 
 _logger = Logger('dataflow.module.context')
 
@@ -27,6 +53,7 @@ def Bean(service_name:str):
 
 def Value(palceholder:str):
     return Context.Value(palceholder)
+
 
 
 class Context:
